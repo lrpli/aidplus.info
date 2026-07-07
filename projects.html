@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Programs — AID PLUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #1B3A6B;
+      --color-secondary: #E8642C;
+      --color-accent: #2A9D8F;
+      --color-gold: #F4A261;
+      --color-bg: #FAFAF8;
+      --color-bg-alt: #F0F4F8;
+      --color-text: #1C2B3A;
+      --color-text-light: #5A6A7A;
+      --color-top-bar: #0F2244;
+      --color-top-bar-text: #C8D8E8;
+      --color-white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(27,58,107,0.08);
+      --shadow-md: 0 4px 20px rgba(27,58,107,0.12);
+      --shadow-lg: 0 8px 40px rgba(27,58,107,0.16);
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
+
+    .top-bar { background: var(--color-top-bar); color: var(--color-top-bar-text); padding: 8px 0; font-size: 0.82rem; }
+    .top-bar .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .top-bar a { color: var(--color-top-bar-text); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color var(--transition); }
+    .top-bar a:hover { color: var(--color-gold); }
+    .top-bar .sep { opacity: 0.3; }
+
+    .navbar { background: var(--color-white); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 1000; }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; position: relative; }
+    .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; color: white; font-weight: 700; font-size: 1.1rem; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--color-primary); line-height: 1.1; }
+    .brand-tagline { font-size: 0.68rem; color: var(--color-text-light); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; list-style: none; gap: 4px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--color-text); font-size: 0.9rem; font-weight: 500; padding: 7px 14px; border-radius: 8px; transition: background var(--transition), color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { background: var(--color-bg-alt); color: var(--color-primary); }
+    .nav-links a.active { color: var(--color-secondary); font-weight: 600; }
+    .nav-cta { background: var(--color-secondary) !important; color: white !important; border-radius: 8px !important; padding: 7px 18px !important; }
+    .nav-cta:hover { background: #c8512a !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-primary); border-radius: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    .page-hero { background: linear-gradient(135deg, var(--color-primary) 0%, #0F2244 100%); color: white; padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+    .page-hero-content { position: relative; z-index: 2; }
+    .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--color-gold); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; margin-bottom: 16px; }
+    .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 580px; margin: 0 auto; line-height: 1.75; }
+
+    section { padding: 88px 0; }
+    .section-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--color-secondary); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--color-secondary); }
+    h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--color-primary); line-height: 1.2; margin-bottom: 16px; }
+    .section-subtitle { color: var(--color-text-light); font-size: 1.05rem; line-height: 1.7; }
+    .text-center { text-align: center; }
+    .text-center .section-subtitle { margin: 0 auto; max-width: 600px; }
+    .text-center .section-tag { justify-content: center; }
+    .text-center .section-tag::before { display: none; }
+
+    /* Featured Program */
+    .featured-section { background: var(--color-white); }
+    .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 80px; }
+    .featured-grid.reverse { direction: rtl; }
+    .featured-grid.reverse > * { direction: ltr; }
+    .featured-image img { width: 100%; border-radius: 16px; height: 380px; object-fit: cover; }
+    .featured-text .prog-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--color-bg-alt);
+      color: var(--color-primary);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .featured-text h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--color-primary); margin-bottom: 16px; }
+    .featured-text p { color: var(--color-text-light); line-height: 1.75; margin-bottom: 16px; }
+    .impact-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,100,44,0.1); color: var(--color-secondary);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 8px; margin-top: 8px;
+    }
+    .prog-divider { height: 1px; background: var(--color-bg-alt); margin: 60px 0; }
+
+    /* Programs Grid */
+    .programs-grid-section { background: var(--color-bg-alt); }
+    .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .prog-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .prog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .prog-card-img { height: 180px; overflow: hidden; }
+    .prog-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .prog-card:hover .prog-card-img img { transform: scale(1.06); }
+    .prog-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .prog-card-body .emoji { font-size: 1.5rem; margin-bottom: 12px; }
+    .prog-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--color-primary); margin-bottom: 10px; }
+    .prog-card-body p { font-size: 0.88rem; color: var(--color-text-light); line-height: 1.65; flex: 1; margin-bottom: 18px; }
+    .prog-stat { display: flex; align-items: center; gap: 8px; background: var(--color-bg-alt); border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; }
+    .prog-stat .num { font-weight: 700; color: var(--color-secondary); font-size: 1rem; }
+    .prog-stat .lbl { color: var(--color-text-light); }
+
+    /* How We Help */
+    .how-section { background: var(--color-white); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--color-primary); margin-bottom: 10px; }
+    .step p { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.65; }
+
+    /* CTA Banner */
+    .cta-banner { background: var(--color-secondary); color: white; padding: 72px 0; text-align: center; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: white; margin-bottom: 16px; }
+    .cta-banner p { font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .btn-white { background: white; color: var(--color-secondary); padding: 14px 36px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: box-shadow var(--transition), transform var(--transition); display: inline-block; }
+    .btn-white:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.2); transform: translateY(-2px); }
+
+    footer { background: var(--color-top-bar); color: rgba(255,255,255,0.7); padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 48px; }
+    .footer-brand .fn { color: white; font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 12px; display: block; }
+    .footer-tagline { font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; text-decoration: none; color: rgba(255,255,255,0.7); transition: background var(--transition); }
+    .social-icon:hover { background: var(--color-secondary); color: white; }
+    .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--color-gold); }
+    .footer-contact-item { display: flex; gap: 10px; font-size: 0.88rem; margin-bottom: 12px; }
+    .footer-contact-item a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition); }
+    .footer-contact-item a:hover { color: var(--color-gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 12px; }
+    .ein-badge { background: rgba(255,255,255,0.06); border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    @media (max-width: 1024px) { .featured-grid { grid-template-columns: 1fr; gap: 40px; } .featured-grid.reverse { direction: ltr; } .steps-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) {
+      .prog-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 16px; box-shadow: var(--shadow-md); border-top: 1px solid var(--color-bg-alt); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .top-bar .container { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <a href="mailto:Bilimoria@aidplus.info">✉ Bilimoria@aidplus.info</a>
+      <span class="sep">|</span>
+      <a href="https://aidplus.info">🌐 aidplus.info</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">A+</div>
+        <div class="brand-text">
+          <span class="brand-name">AID PLUS</span>
+          <span class="brand-tagline">Serving Communities</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="projects.html" class="active">Programs</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Programs</span></div>
+      <h1>Our Programs</h1>
+      <p>Each AID PLUS program is designed to address a specific, urgent need — and together they form a comprehensive safety net for families across New Jersey.</p>
+    </div>
+  </div>
+
+  <!-- Featured Programs -->
+  <section class="featured-section">
+    <div class="container">
+
+      <div class="featured-grid fade-up">
+        <div class="featured-image">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Food assistance program volunteers" />
+        </div>
+        <div class="featured-text">
+          <div class="prog-tag">🥗 Program 01</div>
+          <h2>Community Food Assistance</h2>
+          <p>Food insecurity affects millions of American families, and communities in New Jersey are no exception. Our Community Food Assistance program partners with local food banks, grocery stores, and farms to provide monthly food distributions to households in need.</p>
+          <p>Every month, AID PLUS volunteers package and distribute fresh produce, pantry staples, and nutritional supplies to families across Edison and Middlesex County — ensuring that children go to school fed and parents aren't forced to choose between groceries and rent.</p>
+          <div class="impact-tag">📦 500+ meals distributed per month</div>
+        </div>
+      </div>
+
+      <div class="prog-divider"></div>
+
+      <div class="featured-grid reverse fade-up">
+        <div class="featured-image">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students in education support program" />
+        </div>
+        <div class="featured-text">
+          <div class="prog-tag">📚 Program 02</div>
+          <h2>Education &amp; Scholarship Support</h2>
+          <p>Education is the most powerful tool for breaking the cycle of poverty — yet cost remains the single biggest barrier for underserved students. AID PLUS provides school supply drives, tutoring assistance, and scholarship opportunities for students who demonstrate need.</p>
+          <p>From kindergarteners who start the year without pencils to high school seniors applying for college, our education program meets students at every stage and equips them for success.</p>
+          <div class="impact-tag">🎓 120+ students supported annually</div>
+        </div>
+      </div>
+
+      <div class="prog-divider"></div>
+
+      <div class="featured-grid fade-up">
+        <div class="featured-image">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthcare access and navigation program" />
+        </div>
+        <div class="featured-text">
+          <div class="prog-tag">🏥 Program 03</div>
+          <h2>Healthcare Access &amp; Navigation</h2>
+          <p>Navigating the U.S. healthcare system is overwhelming — especially for the uninsured, underinsured, or those who face language barriers. Our Healthcare Access program connects individuals with affordable clinics, preventive screenings, and wellness resources in their area.</p>
+          <p>Our team of trained community health workers accompanies clients through enrollment in available programs, appointment scheduling, and follow-up care — ensuring no one falls through the cracks.</p>
+          <div class="impact-tag">🩺 80+ healthcare referrals made</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Additional Programs Grid -->
+  <section class="programs-grid-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag">More Initiatives</span>
+        <h2 class="section-title">Additional Programs</h2>
+        <p class="section-subtitle">Beyond our flagship programs, AID PLUS runs targeted initiatives that respond to specific community needs.</p>
+      </div>
+      <div class="prog-grid">
+        <div class="prog-card fade-up">
+          <div class="prog-card-img">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Emergency relief program" />
+          </div>
+          <div class="prog-card-body">
+            <div class="emoji">🚨</div>
+            <h3>Emergency Relief Fund</h3>
+            <p>When disasters strike — whether a house fire, severe weather, or sudden job loss — AID PLUS activates emergency financial assistance, supplies, and referrals to help families stabilize within 48 hours.</p>
+            <div class="prog-stat"><span class="num">48hr</span><span class="lbl">Average response time</span></div>
+          </div>
+        </div>
+        <div class="prog-card fade-up fade-up-delay-1">
+          <div class="prog-card-img">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Senior support program" />
+          </div>
+          <div class="prog-card-body">
+            <div class="emoji">👴</div>
+            <h3>Senior Support Initiative</h3>
+            <p>Elderly residents often face isolation, fixed incomes, and difficulty accessing services. Our Senior Support initiative provides home visits, grocery delivery assistance, and social connection programs.</p>
+            <div class="prog-stat"><span class="num">150+</span><span class="lbl">Seniors served annually</span></div>
+          </div>
+        </div>
+        <div class="prog-card fade-up fade-up-delay-2">
+          <div class="prog-card-img">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Workforce readiness program" />
+          </div>
+          <div class="prog-card-body">
+            <div class="emoji">💼</div>
+            <h3>Workforce Readiness</h3>
+            <p>Job loss and unemployment can destabilize an entire family. Our Workforce Readiness program provides resume workshops, interview coaching, and connections to local employment partners.</p>
+            <div class="prog-stat"><span class="num">200+</span><span class="lbl">Job connections made</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Help -->
+  <section class="how-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag">The Process</span>
+        <h2 class="section-title">How We Help</h2>
+        <p class="section-subtitle">From first contact to lasting impact — here's how AID PLUS walks with every family we serve.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step fade-up">
+          <div class="step-num">1</div>
+          <h3>Reach Out</h3>
+          <p>Contact us by email or visit our Edison office. No referral needed — our door is open to anyone in need.</p>
+        </div>
+        <div class="step fade-up fade-up-delay-1">
+          <div class="step-num">2</div>
+          <h3>Needs Assessment</h3>
+          <p>Our team conducts a confidential, compassionate assessment to understand your situation and identify the right programs.</p>
+        </div>
+        <div class="step fade-up fade-up-delay-2">
+          <div class="step-num">3</div>
+          <h3>Direct Assistance</h3>
+          <p>We connect you to food, education, healthcare, or emergency resources — quickly and without bureaucratic delay.</p>
+        </div>
+        <div class="step fade-up fade-up-delay-3">
+          <div class="step-num">4</div>
+          <h3>Ongoing Support</h3>
+          <p>We follow up to make sure the help is working, and adjust as your situation evolves. We're here for the long term.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="container">
+      <h2>Need Help? We're Here.</h2>
+      <p>Reach out today — our team is ready to connect you or someone you know to the resources that can make a real difference.</p>
+      <a href="contact.html" class="btn-white">Contact AID PLUS</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="fn">AID PLUS</span>
+          <p class="footer-tagline">A New Jersey nonprofit dedicated to uplifting individuals and families through compassionate, direct community support.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">𝕏</a>
+            <a href="#" class="social-icon">▣</a>
+            <a href="#" class="social-icon">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="projects.html">Programs</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="projects.html">Food Assistance</a></li>
+            <li><a href="projects.html">Education Support</a></li>
+            <li><a href="projects.html">Healthcare Access</a></li>
+            <li><a href="projects.html">Emergency Relief</a></li>
+            <li><a href="projects.html">Senior Support</a></li>
+            <li><a href="projects.html">Workforce Readiness</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">📍 236 Conen Street, Edison, NJ 08820</div>
+          <div class="footer-contact-item">✉ <a href="mailto:Bilimoria@aidplus.info">Bilimoria@aidplus.info</a></div>
+          <div class="footer-contact-item">🌐 <a href="https://aidplus.info">aidplus.info</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 AID PLUS. All rights reserved.</span>
+        <span class="ein-badge">EIN: 92-2587152</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
